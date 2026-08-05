@@ -13,6 +13,7 @@ RUN apt-get update && apt-get install --no-install-recommends -y \
 
 # Install rust
 RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+ENV PATH="/root/.cargo/bin:/root/.local/bin:${PATH}"
 
 # Install extra modern tools
 RUN curl -fsSL https://rmux.io/install.sh | sh
