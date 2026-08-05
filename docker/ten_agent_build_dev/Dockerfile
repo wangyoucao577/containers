@@ -18,8 +18,11 @@ ENV PATH="/root/.cargo/bin:/root/.local/bin:${PATH}"
 # Install extra modern tools
 RUN curl -fsSL https://rmux.io/install.sh | sh
 RUN curl -sSfL https://raw.githubusercontent.com/ajeetdsouza/zoxide/main/install.sh | sh
-RUN cargo binstall ripgrep
-RUN cargo install git-delta eza fd-find
+RUN curl -L --proto '=https' --tlsv1.2 -sSf \
+    https://raw.githubusercontent.com/cargo-bins/cargo-binstall/main/install-from-binstall-release.sh \
+    | bash \
+    && cargo binstall --no-confirm --locked \
+        ripgrep git-delta eza fd-find
 
 # install oh-my-zsh, then prepare dotfiles
 COPY .shrc_local /root/
