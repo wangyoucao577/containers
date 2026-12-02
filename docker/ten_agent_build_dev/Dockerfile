@@ -1,4 +1,4 @@
-FROM ghcr.io/ten-framework/ten_agent_build:0.7.21
+FROM ghcr.io/ten-framework/ten_agent_build:0.7.22
 
 # avoid interactive during apt install
 ARG DEBIAN_FRONTEND=noninteractive
@@ -77,10 +77,10 @@ RUN wget https://desktop-release.q.us-east-1.amazonaws.com/latest/kiro-cli.deb &
     apt-get install -y -f && \
     rm -f kiro-cli.deb && \
     apt-get clean && rm -rf /var/lib/apt/lists/*
-RUN npm install -g happy
+#RUN npm install -g happy
 
 # install atlassian-cli
-RUN curl -fsSL https://raw.githubusercontent.com/LichKing-2234/atlassian-cli/main/install.sh | sh
+#RUN curl -fsSL https://raw.githubusercontent.com/LichKing-2234/atlassian-cli/main/install.sh | sh
 
 # for shown on runtime
 ARG IMAGE_TAG
